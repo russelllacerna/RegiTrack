@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RegiTrack | Create your student account</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script src="js/app.js"></script>
+</head>
+<body style="background:var(--bg)">
+<header class="topnav"><a class="logo" href="index.html"><span id="lg"></span><div><b>Regi<span>Track</span></b></div></a><a class="right" href="index.html">Already have an account? Sign in</a></header>
+<main class="regwrap">
+  <h1>Create your student account</h1>
+  <p style="color:var(--muted);margin:0 0 22px">Your details are used only to process your document requests at the PCU Registrar's Office.</p>
+  <form class="card" id="reg" novalidate>
+    <div class="reg-sec"><h3>Student information</h3><div class="fields">
+      <div class="f"><label for="fullName">Full name *</label><input id="fullName" maxlength="150" placeholder="Last name, First name M.I."></div>
+      <div class="f"><label for="studentNumber">Student number *</label><input id="studentNumber" maxlength="20" placeholder="e.g. 2023-00001"></div>
+      <div class="f"><label for="course">Course / program *</label><input id="course" maxlength="100" placeholder="e.g. BS Information Technology"></div>
+      <div class="f"><label for="yearsAttended">Years attended *</label><input id="yearsAttended" maxlength="20" placeholder="e.g. 2023–2027"></div>
+      <div class="f"><span class="lbl">Program level *</span><div class="radios"><label><input type="radio" name="level" value="Undergraduate" checked> Undergraduate</label><label><input type="radio" name="level" value="Graduate"> Graduate</label></div></div>
+      <div class="f"><label for="coordinator">Graduate coordinator</label><input id="coordinator" maxlength="150" placeholder="Required for graduate students" disabled><div class="hint">Enabled when Graduate is selected</div></div>
+    </div></div>
+    <div class="reg-sec"><h3>Account details</h3><div class="fields">
+      <div class="f"><label for="email">Email address *</label><div class="iw"><span id="i1"></span><input id="email" type="email" maxlength="150" placeholder="name@example.com" autocomplete="email"></div><div class="hint">Sign-in codes and request updates are sent here.</div></div>
+      <div class="f"><label for="username">Username *</label><div class="iw"><span id="i2"></span><input id="username" maxlength="50" placeholder="Choose a username" autocomplete="username"></div></div>
+      <div class="f"><label for="password">Password *</label><div class="iw"><span id="i3"></span><input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div><div class="hint">Use at least 8 characters with a letter and a number.</div></div>
+      <div class="f"><label for="confirm">Confirm password *</label><div class="iw"><span id="i4"></span><input id="confirm" type="password" placeholder="Re-enter password" autocomplete="new-password"></div></div>
+      <div class="full privacy"><b><span id="i5"></span>Privacy notice</b>RegiTrack collects your name, student number, course, years attended, contact email, the IDs and payment receipts you upload, and your clearance status, only to receive and process your document requests. Only you and authorized Registrar and clearance office personnel can see your records. Uploaded files are encrypted. Data is handled under the Data Privacy Act of 2012 (RA 10173).
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="consent"> I have read the privacy notice and consent to the processing of my personal data.</label></div>
+    </div></div>
+    <p class="msg" id="msg" role="alert" style="padding:0 24px"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;padding:0 24px 24px"><a class="btn lg" href="index.html">Cancel</a><button class="btn primary lg" id="btn">Create account</button></div>
+  </form>
+</main>
+<script>
+document.getElementById("lg").outerHTML = LOGO;
+[["i1", "mail"], ["i2", "user"], ["i3", "lock"], ["i4", "lock"], ["i5", "shieldp"]].forEach(([id, n]) => (document.getElementById(id).outerHTML = ic(n)));
+const $ = id => document.getElementById(id);
+document.querySelectorAll('input[name=level]').forEach(r => (r.onchange = () => { const g = document.querySelector('input[name=level]:checked').value === "Graduate"; $("coordinator").disabled = !g; if (!g) $("coordinator").value = ""; }));
+$("reg").onsubmit = async e => {
+  e.preventDefault();
+  const m = t => { $("msg").textContent = t; };
+  if ($("password").value !== $("confirm").value) return m("The passwords do not match.");
+  const body = { fullName: $("fullName").value.trim(), studentNumber: $("studentNumber").value.trim(), course: $("course").value.trim(), yearsAttended: $("yearsAttended").value.trim(),
+    programLevel: document.querySelector('input[name=level]:checked').value, coordinator: $("coordinator").value.trim(), email: $("email").value.trim(),
+    username: $("username").value.trim(), password: $("password").value, privacyConsent: $("consent").checked };
+  $("btn").disabled = true;
+  try {
+    const res = await fetch("api/register.php", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.error || "The account could not be created.");
+    localStorage.setItem("regitrackRemember", body.username);
+    location.href = "index.html?registered=1";
+  } catch (err) { m(err.message); $("btn").disabled = false; }
+};
+</script>
+</body>
+</html>

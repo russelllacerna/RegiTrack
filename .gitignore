@@ -11,3 +11,5 @@ Thumbs.db
 *.ldf
 api/config.local.php
 uploads/
+storage/*
+!storage/.htaccess

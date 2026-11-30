@@ -4,109 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RegiTrack | Sign in</title>
-  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script src="js/app.js"></script>
 </head>
 <body>
-  <main class="login-page">
-    <section class="login-card" aria-labelledby="login-title">
-
-      <div class="brand">
-        <img src="assets/regitrack-logo.png" alt="RegiTrack logo" class="brand-logo" />
-        <h1 id="login-title">Welcome to RegiTrack</h1>
-      </div>
-
-      <form id="loginForm" novalidate>
-        <div class="field-group">
-          <label for="username">Username</label>
-          <div class="input-wrap">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="3.5" y="5.5" width="17" height="13" rx="2.2"></rect>
-                <path d="m5 7 7 5 7-5"></path>
-              </svg>
-            </span>
-            <input
-              id="username"
-              name="username"
-              type="text"
-              autocomplete="username"
-              placeholder="Enter your username"
-            />
-          </div>
-          <p class="field-error" id="usernameError"></p>
-        </div>
-
-        <div class="field-group">
-          <div class="label-row">
-            <label for="password">Password</label>
-          </div>
-
-          <div class="input-wrap">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
-                <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
-              </svg>
-            </span>
-
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              placeholder="Enter your password"
-            />
-
-            <button
-              type="button"
-              class="icon-button password-toggle"
-              id="passwordToggle"
-              aria-label="Show password"
-              title="Show password"
-            >
-              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none">
-                <path d="M2.5 12s3.5-5.5 9.5-5.5S21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"></path>
-                <circle cx="12" cy="12" r="2.5"></circle>
-              </svg>
-            </button>
-          </div>
-          <p class="field-error" id="passwordError"></p>
-        </div>
-
-        <div class="options-row">
-          <label class="remember">
-            <input type="checkbox" id="rememberMe" />
-            <span class="custom-check"></span>
-            <span>Remember me</span>
-          </label>
-
-          <a href="#" id="forgotPassword">Forgot Password?</a>
-        </div>
-
-        <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
-
-        <button class="login-button" id="loginButton" type="submit">
-          <span class="button-text">Login</span>
-          <span class="button-spinner" aria-hidden="true"></span>
-        </button>
-      </form>
-
-      <div class="divider" aria-hidden="true">
-        <span></span>
-        <strong>or</strong>
-        <span></span>
-      </div>
-
-      <p class="register-text">
-        Don't have an account? <a href="#" id="registerLink">Contact Registrar Staff</a>
-      </p>
-
-      <p class="demo-hint">
-        Demo accounts (fictional): <strong>admin/admin123</strong> · <strong>registrar/registrar123</strong> · <strong>approver/approver123</strong><br>Students: <strong>student/student123</strong> · <strong>student2/student123</strong>
-      </p>
-    </section>
-  </main>
-
-  <script src="js/login.js"></script>
+<div class="auth">
+  <section class="hero">
+    <a class="logo" href="index.html"><span id="logo1"></span><div><b>Regi<span>Track</span></b><small>Philippine Christian University</small></div></a>
+    <h2>Request, track, and receive your academic <em>documents — in one place.</em></h2>
+    <p class="lead">Submit TOR, certified true copy, and certification requests online, upload your requirements and payment, get cleared by every office, and see exactly where your request is.</p>
+    <div class="feat"><span id="f1"></span><div><b>Online request &amp; payment</b><small>No queue just to file or pay for a request</small></div></div>
+    <div class="feat"><span id="f2"></span><div><b>Live status tracking</b><small>From Submitted to Released</small></div></div>
+    <div class="feat"><span id="f3"></span><div><b>In-system &amp; email notifications</b><small>Pending requirements, clearance &amp; release dates</small></div></div>
+    <footer>© 2026 PCU Registrar's Office · College of Informatics capstone</footer>
+  </section>
+  <section class="side">
+    <form class="box" id="loginForm" novalidate>
+      <h1>Sign in to RegiTrack</h1><p class="sub">Use your RegiTrack account to continue.</p>
+      <p class="msg" id="msg" role="alert"></p>
+      <div class="f"><label for="username">Username or student number</label><div class="iw"><span id="iu"></span><input id="username" autocomplete="username" placeholder="e.g. 2023-00001"></div></div>
+      <div class="f"><label for="password">Password</label><div class="iw"><span id="ip"></span><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="eye" id="eye" aria-label="Show password"></button></div></div>
+      <div class="row"><label class="check" style="font-size:13px"><input type="checkbox" id="remember"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
+      <button class="btn primary lg block" id="loginBtn">Sign in</button>
+      <div class="or">or</div>
+      <p class="center">New student?</p>
+      <a class="btn lg block" href="register.html">Create a student account</a>
+      <div class="alert info" style="margin-top:22px" id="staffNote"></div>
+      <p class="small">One sign-in page for all roles — you are routed to the Student, Registrar Staff, Clearance Office, or Administrator dashboard.</p>
+      <p class="small" style="margin-top:14px">Demo accounts (fictional): <b>student</b> or 2023-00001, <b>student2</b> / Student@2026 · <b>registrar</b> / Registrar@2026 · <b>approver</b> / Approver@2026 · <b>accounting</b>, <b>osa</b>, <b>library</b>, <b>department</b> / Office@2026 · <b>admin</b> / Admin@2026</p>
+    </form>
+    <form class="box hidden" id="otpForm" novalidate>
+      <a href="#" class="back" id="back"></a>
+      <h1>Check your email</h1><p class="sub">We sent a 6-digit sign-in code to <b id="otpEmail"></b>. Enter it to finish signing in.</p>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="sr">Sign-in code</legend><div class="otp" id="otp"></div></fieldset>
+      <div class="row" style="margin-top:0"><span class="small" id="timer"></span><a href="#" id="resend">Resend code</a></div>
+      <div class="alert warn hidden" id="devCode"></div>
+      <p class="msg" id="otpMsg" role="alert"></p>
+      <button class="btn primary lg block" id="otpBtn">Verify and sign in</button>
+      <div class="alert info" style="margin-top:22px" id="lockNote"></div>
+    </form>
+  </section>
+</div>
+<script src="js/login.js"></script>
 </body>
 </html>
