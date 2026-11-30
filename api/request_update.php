@@ -20,6 +20,10 @@ if ($release !== null) {
     if (!$d || $d->format('Y-m-d') !== $release) {
         respond(['error' => 'Release date must be a valid date.'], 422);
     }
+    // A release date must be from today up to one year ahead (catches typos such as a wrong year).
+    if ($release < date('Y-m-d') || $release > date('Y-m-d', strtotime('+1 year'))) {
+        respond(['error' => 'Release date must be between today and one year from now.'], 422);
+    }
 }
 
 $stmt = db()->prepare('SELECT request_id, status, release_date FROM requests WHERE reference_number = ?');

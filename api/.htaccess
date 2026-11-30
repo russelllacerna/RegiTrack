@@ -1,4 +1,4 @@
 # Block direct access to the config files from the browser.
-<FilesMatch "^config(\.local)?\.php$">
+<FilesMatch "^(config(\.local)?|_otp)\.php$">
   Require all denied
 </FilesMatch>
