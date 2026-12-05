@@ -368,7 +368,7 @@ function send_mail(string $to, string $toName, string $subject, string $html): b
         if ($MAIL_MODE === 'smtp') {
             return smtp_send($to, $toName, $subject, $html);
         }
-        if (!is_dir(STORAGE_DIR)) mkdir(STORAGE_DIR, 0700, true);
+        ensure_storage();
         $text = trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>'], "\n", $html))));
         file_put_contents(STORAGE_DIR . '/mail_outbox.log',
             '[' . now() . "] To: $toName <$to>\nSubject: $subject\n$text\n" . str_repeat('-', 60) . "\n", FILE_APPEND | LOCK_EX);
@@ -421,11 +421,21 @@ function smtp_send(string $to, string $toName, string $subject, string $html): b
 // ---------------------------------------------------------------------------
 // Encrypted file storage (IDs, authorization letters, receipts)
 // ---------------------------------------------------------------------------
+// Creates the storage folder if needed and always makes sure it holds an .htaccess
+// that blocks the browser, so secret.key, mail_outbox.log and the encrypted files
+// can never be downloaded directly (for example after a fresh clone from GitHub).
+function ensure_storage(): void
+{
+    if (!is_dir(STORAGE_DIR)) mkdir(STORAGE_DIR, 0700, true);
+    $ht = STORAGE_DIR . '/.htaccess';
+    if (!is_file($ht)) file_put_contents($ht, "Require all denied\n", LOCK_EX);
+}
+
 function storage_key(): string
 {
+    ensure_storage();
     $f = STORAGE_DIR . '/secret.key';
     if (!is_file($f)) {
-        if (!is_dir(STORAGE_DIR)) mkdir(STORAGE_DIR, 0700, true);
         file_put_contents($f, base64_encode(sodium_crypto_secretbox_keygen()), LOCK_EX);
         chmod($f, 0600);
     }
